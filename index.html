@@ -2,56 +2,82 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- スマホ最適化 -->
   <title>焼肉じゅん忘年会 秘密のタスク</title>
+
   <style>
     body {
-      font-family: sans-serif;
-      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans JP", sans-serif;
+      padding: 16px;
       background-color: #f0f8ff;
+      margin: 0;
     }
+
     h1 {
       color: #2c3e50;
       border-bottom: 2px solid #3498db;
       padding-bottom: 5px;
+      font-size: 1.4rem;
+      text-align: center;
+      line-height: 1.4;
     }
-    select, button {
-      padding: 6px 10px;
+
+    label {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    select {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.1rem;
       margin-top: 10px;
-      border-radius: 5px;
+      border-radius: 10px;
       border: 1px solid #ccc;
     }
+
     button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 18px;
+      font-size: 1.2rem;
+      border-radius: 10px;
+      border: none;
       background-color: #3498db;
       color: white;
       cursor: pointer;
       transition: 0.2s;
     }
+
     button:hover {
       background-color: #2980b9;
     }
+
     #result {
-      margin-top: 20px;
+      margin-top: 22px;
       font-weight: bold;
-      font-size: 20px;
+      font-size: 1.3rem;
       color: #e67e22;
+      text-align: center;
+      line-height: 1.5;
+      padding: 10px;
     }
   </style>
 </head>
 <body>
-  <h1>焼肉じゅん忘年会 🍖 秘密のタスクゲーム</h1>
+
+  <h1>焼肉じゅん忘年会 🍖<br>秘密のタスクゲーム</h1>
 
   <label for="name">名前を選択：</label>
   <select id="name">
     <option value="">選択してください</option>
   </select>
 
-  <br>
   <button id="joinBtn">お題を表示</button>
 
   <div id="result"></div>
 
   <script>
-    // 参加者データ（テーブル・番号）
     const participantsData = [
       { number: 1, name: "前川", table: "A07" },
       { number: 2, name: "大谷", table: "A07" },
@@ -76,16 +102,16 @@
       { number: 21, name: "山本", table: "A09" },
       { number: 22, name: "内山", table: "A09" },
       { number: 23, name: "塚本", table: "A10" },
-      { number: 24, name: "野村", table: "A10" }
+      { number: 24, name: "野村", table: "A10" },
+      { number: 25, name: "森", table: "A10" }
     ];
 
-    // 名前とお題の対応（自由に変更可）
     const tasks = {
       "前川": "気づかれずに「TWICE」の曲を踊る。",
       "大谷": "",
       "富山": "",
       "梶井": "誰かの靴や服をほめる",
-      "増原": "だにもばれずに3人と乾杯するときウィンクする",
+      "増原": "誰にもばれずに乾杯のとき3人にウィンクする",
       "肥塚": "3人以上と記念写真を撮る",
       "越智": "",
       "吉原": "",
@@ -96,22 +122,22 @@
       "赤司": "",
       "鴻山": "",
       "小川": "",
-      "中谷": "大声で肥塚と叫ぶ！！",
+      "中谷": "大声で「肥塚ァ！！」と叫ぶ",
       "水口": "",
       "白田": "会話に変な擬音（ワンワン、ニャーなど）を混ぜる",
-      "田頭": "ぎりぎりしけそうなギャグを何回もする",
+      "田頭": "ギリギリすべりそうなギャグを何回もする",
       "田中": "誰かの動作を真似する",
       "山本": "お題は自分で決めてやってください！",
       "内山": "誰かの名前をさりげなく連呼する",
       "塚本": "「びっくりした！」を大声で言う",
-      "野村": "誰かの話に「なるほど〜！」とリアクションを繰り返す",
+      "野村": "誰かの話に「なるほど〜！」を繰り返す",
+      "森": ""
     };
 
     const nameSelect = document.getElementById("name");
     const joinBtn = document.getElementById("joinBtn");
     const result = document.getElementById("result");
 
-    // 名前選択肢を生成
     participantsData.forEach(p => {
       const option = document.createElement("option");
       option.value = p.name;
@@ -119,24 +145,21 @@
       nameSelect.appendChild(option);
     });
 
-    // 参加ボタン動作
     joinBtn.addEventListener("click", () => {
       const name = nameSelect.value;
-      if (!name) {
-        alert("名前を選択してください。");
-        return;
-      }
+      if (!name) return alert("名前を選択してください。");
 
-      const confirmJoin = confirm(`あなたは本当に「${name}」さんで間違いないですか？`);
-      if (!confirmJoin) return;
+      const ok = confirm(`あなたは本当に「${name}」さんですか？`);
+      if (!ok) return;
 
       const task = tasks[name];
       if (task) {
         result.textContent = `${name}さんのお題は「${task}」です！`;
       } else {
-        result.textContent = "あなたはお題を当てる側です。";
+        result.textContent = `${name}さんはお題を当てる側です！`;
       }
     });
   </script>
+
 </body>
 </html>
